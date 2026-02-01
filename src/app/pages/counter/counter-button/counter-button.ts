@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'app-counter-button',
@@ -7,5 +7,17 @@ import { Component } from '@angular/core';
   styleUrl: './counter-button.css',
 })
 export class CounterButton {
+  @Output() incrementClicked: EventEmitter<void> = new EventEmitter<void>();
+  @Output() decrementClicked: EventEmitter<void> = new EventEmitter<void>();
+  @Output() resetClicked: EventEmitter<void> = new EventEmitter<void>();
 
+  onIncrement() {
+    this.incrementClicked.emit();
+  }
+  onDecrement() {
+    this.decrementClicked.emit();
+  }
+  onRest() {
+    this.resetClicked.emit();
+  }
 }
